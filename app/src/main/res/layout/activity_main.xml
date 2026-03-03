@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <!-- Flash overlay (PERFECT efekti için) -->
+    <View
+        android:id="@+id/viewFlash"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/accent_red"
+        android:alpha="0"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="@color/text_dim"
+        android:textSize="12sp"
+        android:letterSpacing="0.3"
+        android:textAllCaps="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="48dp" />
+
+    <!-- Hedef seçim butonları -->
+    <LinearLayout
+        android:id="@+id/layoutTargets"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp">
+
+        <TextView
+            android:id="@+id/btnTarget05"
+            android:layout_width="56dp"
+            android:layout_height="32dp"
+            android:text="0.5s"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:textColor="@color/text_dim"
+            android:background="@drawable/bg_target_btn"
+            android:layout_marginHorizontal="4dp" />
+
+        <TextView
+            android:id="@+id/btnTarget1"
+            android:layout_width="56dp"
+            android:layout_height="32dp"
+            android:text="1.0s"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:textColor="@color/text_white"
+            android:background="@drawable/bg_target_btn_active"
+            android:layout_marginHorizontal="4dp" />
+
+        <TextView
+            android:id="@+id/btnTarget2"
+            android:layout_width="56dp"
+            android:layout_height="32dp"
+            android:text="2.0s"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:textColor="@color/text_dim"
+            android:background="@drawable/bg_target_btn"
+            android:layout_marginHorizontal="4dp" />
+
+        <TextView
+            android:id="@+id/btnTarget3"
+            android:layout_width="56dp"
+            android:layout_height="32dp"
+            android:text="3.0s"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:textColor="@color/text_dim"
+            android:background="@drawable/bg_target_btn"
+            android:layout_marginHorizontal="4dp" />
+
+        <TextView
+            android:id="@+id/btnTargetRandom"
+            android:layout_width="56dp"
+            android:layout_height="32dp"
+            android:text="RND"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:textColor="@color/text_dim"
+            android:background="@drawable/bg_target_btn"
+            android:layout_marginHorizontal="4dp" />
+
+    </LinearLayout>
+
+    <!-- Target label -->
+    <TextView
+        android:id="@+id/tvTargetLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TARGET"
+        android:textColor="@color/text_dim"
+        android:textSize="11sp"
+        android:letterSpacing="0.2"
+        android:textAllCaps="true"
+        app:layout_constraintTop_toBottomOf="@id/layoutTargets"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp" />
+
+    <!-- Target value -->
+    <TextView
+        android:id="@+id/tvTarget"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="1.00"
+        android:textColor="@color/accent_red"
+        android:textSize="22sp"
+        android:fontFamily="monospace"
+        app:layout_constraintTop_toBottomOf="@id/tvTargetLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
+
+    <!-- PERFECT yazısı (normalde gizli) -->
+    <TextView
+        android:id="@+id/tvPerfect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="PERFECT!"
+        android:textColor="@color/accent_red"
+        android:textSize="42sp"
+        android:fontFamily="monospace"
+        android:textStyle="bold"
+        android:alpha="0"
+        android:letterSpacing="0.1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="180dp" />
+
+    <!-- Main timer display -->
+    <TextView
+        android:id="@+id/tvTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0.00"
+        android:textColor="@color/text_white"
+        android:textSize="88sp"
+        android:fontFamily="monospace"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="60dp" />
+
+    <!-- Progress bar background -->
+    <View
+        android:id="@+id/viewBarBg"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="@color/bar_bg"
+        android:layout_marginHorizontal="48dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tvTimer"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Progress bar fill -->
+    <View
+        android:id="@+id/viewBarFill"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="@color/accent_red"
+        android:layout_marginHorizontal="48dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tvTimer"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Score / result display -->
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/text_white"
+        android:textSize="16sp"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/tvTimer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <!-- Best score -->
+    <TextView
+        android:id="@+id/tvBest"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/text_dim"
+        android:textSize="12sp"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/tvResult"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp" />
+
+    <!-- Tap button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTap"
+        android:layout_width="180dp"
+        android:layout_height="64dp"
+        android:text="@string/tap"
+        android:textColor="@color/text_white"
+        android:textSize="14sp"
+        android:letterSpacing="0.3"
+        android:textAllCaps="true"
+        app:backgroundTint="@color/btn_bg"
+        app:strokeColor="@color/btn_border"
+        app:strokeWidth="1dp"
+        app:cornerRadius="32dp"
+        app:rippleColor="@color/accent_red_dim"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="64dp" />
+
+    <!-- Yeni Hedef butonu (sadece RND modda, sonuç sonrası görünür) -->
+    <TextView
+        android:id="@+id/btnNewRandom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="↺  NEW TARGET"
+        android:textColor="@color/text_dim"
+        android:textSize="11sp"
+        android:letterSpacing="0.2"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:background="@drawable/bg_target_btn"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/btnTap"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="8dp" />
+
+    <!-- State hint -->
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/hint_start"
+        android:textColor="@color/text_dim"
+        android:textSize="11sp"
+        android:letterSpacing="0.15"
+        app:layout_constraintBottom_toTopOf="@id/btnNewRandom"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="8dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

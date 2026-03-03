@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TIMING</string>
+    <string name="target">TARGET</string>
+    <string name="tap">TAP</string>
+    <string name="hint_start">Tap to start</string>
+    <string name="hint_stop">Tap to stop</string>
+    <string name="hint_restart">Tap to retry</string>
+</resources>
